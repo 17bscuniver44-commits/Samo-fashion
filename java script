@@ -1,0 +1,28 @@
+// Show Notification
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+        color: var(--black);
+        padding: 15px 25px;
+        border-radius: 10px;
+        z-index: 3000;
+        font-weight: bold;
+        box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        animation: slideIn 0.3s ease;
+    `;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    loadProducts();
+});
